@@ -34,7 +34,7 @@ type 으로 올 수 있는 목록
 - 무엇을 왜 변경하였는지 내용과 이유 설명, 설명을 위해 Before/After 포함할 수 있음.
 ### footer (바닥글)
 - 주요 변경 사항 및 사용 중단에 대한 정보
-- issue나 pr이 에 대한 정보 포함될 수 있음
+- issue나 pr에 대한 정보 포함될 수 있음
 ```
   Fixes #<issue number>
   Closes #<issue number>
@@ -68,5 +68,5 @@ $ git commit
 ```
 
 
-## 참고문서
+### 참고문서
 https://gist.github.com/stephenparish/9941e89d80e2bc58a153
