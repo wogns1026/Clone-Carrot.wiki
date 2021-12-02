@@ -7,6 +7,9 @@
 - Darkmode
 - Animation
 
+### 도구
+- [Figma](https://www.figma.com/file/phzPm5aP4T4XHJY0MsiVRT/Clone-Carrot?node-id=8%3A71)
+
 ### 테스트
 - Test code 작성
 
