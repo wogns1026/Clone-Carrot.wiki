@@ -18,4 +18,5 @@ Welcome to the Clone-Carrot wiki!
 - [DB](https://github.com/wogns1026/Clone-Carrot/wiki/DB-%EC%84%A4%EA%B3%84)
 - 화면
   - [메인페이지](https://github.com/wogns1026/Clone-Carrot/issues/3)
-  - [중고거래 인기매물]
+  - [중고거래 인기매물 목록 페이지](https://github.com/wogns1026/Clone-Carrot/issues/7)
+  - [중고거래 매물정보 페이지](https://github.com/wogns1026/Clone-Carrot/issues/9)
