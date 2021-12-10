@@ -6,6 +6,7 @@
 ### 스타일
 - Darkmode
 - Animation
+- Infinity Scroll & Lazy Loading (Intersection Observer 이용)
 
 ### 도구
 - [Figma](https://www.figma.com/file/phzPm5aP4T4XHJY0MsiVRT/Clone-Carrot?node-id=8%3A71)
