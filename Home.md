@@ -1,8 +1,8 @@
 Welcome to the Clone-Carrot wiki!
 
 ### 마일스톤
-1. [당근마켓](https://www.daangn.com/) 페이지 클론 (진행중)
-2. 새로운 기능 추가 (로그인 등)
+1. [당근마켓](https://www.daangn.com/) 페이지 클론 (완료)
+2. 새로운 기능 추가 (로그인/글 등록) (진행중)
 
 ### 규칙
 - Git Flow 전략 사용
