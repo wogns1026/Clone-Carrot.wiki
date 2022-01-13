@@ -1,0 +1,123 @@
+## Redux Toolkit
+- thunk를 내장하여 다른 미들웨어 없어도 비동기 처리 가능
+- useEffect 사용해도 되지만, thunk 쓰면 컴포넌트 외부에서 비동기 처리 가능
+- redux-saga에서만 사용 가능했던 이미 호출한 API 요청 취소하기 사용 가능
+
+### thunk 만들기
+```createAsyncThunk(액션 타입 문자열, Promise반환하는 비동기 함수, 추가 옵션)```
+예시
+```javascript
+createAsyncThunk('users/fetchByIdStatus', async()=>{await ~ return}, 추가 옵션)
+```
+```javascript
+const updateUser = createAsyncThunk(
+  'users/update',
+  async (userData, { rejectWithValue }) => { // thunkAPI.rejectWithValue 를 분해한 것
+    const { id, ...fields } = userData;
+    try {
+      const response = await userAPI.updateById(id, fields);
+      return response.data.user;
+    } catch (err) {
+      // (옵션) 오류 처리-> err.response.data가 rejected 액션에 담겨 디스패치 됨
+      return rejectWithValue(err.response.data);
+    }
+  }
+);
+```
+#### 추가 옵션
+
+1. 비동기 로직 실행 전 또는 도중에 취소
+```javascript
+condition(arg, { getState, extra } ): boolean
+```
+2. true면, condition()이 false를 반환할 때 액션 자체를 디스패치하지 않도록 한다.
+```javascript
+dispatchConditionRejection: boolean
+```
+3. requestId를 만들어준다. 같은 requestId일 경우 요청하지 않는 등의 기능을 사용할 수 있게 된다.
+```javascript
+idGenerator(): string
+```
+
+### 반환 값
+```thunk action creator```
+```javascript
+fetchUserById.pending: '액션 타입 문자열/pending'     // 보류중/미결정
+fetchUserById.fulfilled: '액션 타입 문자열/fulfilled' // 충족
+fetchUserById.rejected: '액션 타입 문자열s/rejected'  // 거부됨
+```
+
+### 실행 과정
+1. `pending` 액션을 디스패치
+2. `payloadCreator` 콜백 호출 후 `Promise` 반환 대기
+3. `Promise` 반환되면 프로미스 상태에 따라 액션 수행
+- `Promise`가 이행된 상태 : `action.payload`를 `fulfilled`액션에 담아 디스패치
+- `Promise`가 거부된 상태 : 
+  - `rejectedValue(value)`의 반환 값을 `rejected`액션에 담아 디스패치
+  - `rejectedValue(value)`가 없거나 반환 값이 없으면 `action.error`값처럼 오류의 직렬화된 버전을 `rejected` 액션에 담아 디스패치
+
+### thunk 사용하기
+createSlice 내부 extraReducers에 작성한다.
+```javascript
+...
+ extraReducers: (builder) => {
+    builder.addCase(fetchUserById.fulfilled, (state, action) => {
+      state.entities.push(action.payload);
+    })
+  },
+
+아래와 같이 호출하여 사용
+dispatch(fetchUserById(123));
+```
+
+
+### 비동기 실행 전 취소
+createAsyncThunk의 세 번째 파라미터 condition 사용
+```javascript
+const fetchUserById = createAsyncThunk(
+  'users/fetchByIdStatus',
+  async (userId, thunkAPI) => {
+    const response = await userAPI.fetchById(userId);
+    return response.data;
+  },
+  {
+    condition: (userId, { getState, extra }) => {
+      const { users } = getState();
+      const fetchStatus = users.requests[userId];
+      if (fetchStatus === 'fulfilled' || fetchStatus === 'loading') {  // 취소 조건
+        return false; // false 반환하면 thunk 취소됨, 그게 아니면 그대로 실행
+      }
+    },
+    // 만약, thunk가 취소되더라도 rejected 액션이 디스패치되길 원한다면
+    // 옵션의 dispatchConditionRejection 속성을 true로 설정한다. (기본값은 false)
+    dispatchConditionRejection: true, 
+  }
+);
+```
+
+
+### 비동기 실행 중 취소
+promise의 abort() 사용
+```javascript
+useEffect(() => {
+    const promise = dispatch(fetchUserById(props.userId));
+    return () =>  promise.abort() // 이것을 사용
+  }, [props.userId]);
+```
+
+### 비동기 작업 자체를 취소
+payloadCreator 내부 두번째 인자인 thunkAPI의 signal로 AbortSignal 사용
+
+```javascript
+import { createAsyncThunk } from '@reduxjs/toolkit'
+
+const fetchUserById = createAsyncThunk(
+  'users/fetchById',
+  async (userId: string, thunkAPI) => {
+    const response = await fetch(`https://reqres.in/api/users/${userId}`, {
+      signal: thunkAPI.signal, // 이것을 사용
+    });
+    return await response.json();
+  }
+);
+```
