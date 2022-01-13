@@ -37,7 +37,7 @@
 
 <h1> ⚠ Issue </h1>
   <ul>
-    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/28">seller-info Request시 500 Error발생</li>
-    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/15">HTTP Request 시 CORS 오류 발생</li>
-    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/12">gradle build errror</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/28">seller-info Request시 500 Error</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/15">HTTP Request 시 CORS Error</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/issues/12">gradle build error</li>
   </ul>
