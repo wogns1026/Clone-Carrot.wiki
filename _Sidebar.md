@@ -25,7 +25,6 @@
 <h3> 📒<a href="https://github.com/wogns1026/Clone-Carrot/wiki/BE---%EC%9D%B4%EB%B2%88-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%A0-%EA%B2%83">Back-end</h3>
 <h3> 📒<a href="https://github.com/wogns1026/Clone-Carrot/wiki/FE-%EC%9D%B4%EB%B2%88-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%A0-%EA%B2%83">Front-end</h3>
 <ul>
-    <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/VS-Code-SpringBoot-with-Gradle-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%8B%A4%ED%96%89-%EB%B0%A9%EB%B2%95">VS Code SpringBoot with Gradle 프로젝트 실행 방법</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Get-Post%EC%9A%94%EC%B2%AD-%EB%B0%A9%EB%B2%95---pageable-%EA%B0%9D%EC%B2%B4">Get Post요청 방법 pageable 객체</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Redux-Toolkit-(%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC)">Redux Toolkit (상태 관리)</li>
 </ul>
