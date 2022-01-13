@@ -4,9 +4,8 @@
 - redux-saga에서만 사용 가능했던 이미 호출한 API 요청 취소하기 사용 가능
 
 ### thunk 만들기
-```createAsyncThunk(액션 타입 문자열, Promise반환하는 비동기 함수, 추가 옵션)```
-예시
 ```javascript
+createAsyncThunk(액션 타입 문자열, Promise반환하는 비동기 함수, 추가 옵션)
 createAsyncThunk('users/fetchByIdStatus', async()=>{await ~ return}, 추가 옵션)
 ```
 ```javascript
@@ -41,20 +40,18 @@ idGenerator(): string
 
 ### 반환 값
 ```thunk action creator```
-```javascript
-fetchUserById.pending: '액션 타입 문자열/pending'     // 보류중/미결정
-fetchUserById.fulfilled: '액션 타입 문자열/fulfilled' // 충족
-fetchUserById.rejected: '액션 타입 문자열s/rejected'  // 거부됨
-```
+- `pending` : 보류중/미결정
+- `fulfilled` : 충족
+- `rejected` : 거부됨
 
 ### 실행 과정
 1. `pending` 액션을 디스패치
-2. `payloadCreator` 콜백 호출 후 `Promise` 반환 대기
-3. `Promise` 반환되면 프로미스 상태에 따라 액션 수행
-- `Promise`가 이행된 상태 : `action.payload`를 `fulfilled`액션에 담아 디스패치
-- `Promise`가 거부된 상태 : 
-  - `rejectedValue(value)`의 반환 값을 `rejected`액션에 담아 디스패치
-  - `rejectedValue(value)`가 없거나 반환 값이 없으면 `action.error`값처럼 오류의 직렬화된 버전을 `rejected` 액션에 담아 디스패치
+2. payloadCreator 콜백 호출 후 Promise 반환 대기
+3. Promise 반환되면 프로미스 상태에 따라 액션 수행
+- Promise가 이행된 상태 : action.payload를 `fulfilled`액션에 담아 디스패치
+- Promise가 거부된 상태 : 
+  - rejectedValue(value)의 반환 값을 `rejected`액션에 담아 디스패치
+  - rejectedValue(value)가 없거나 반환 값이 없으면 action.error 값처럼 오류의 직렬화된 버전을 `rejected` 액션에 담아 디스패치
 
 ### thunk 사용하기
 createSlice 내부 extraReducers에 작성한다.
@@ -68,6 +65,18 @@ createSlice 내부 extraReducers에 작성한다.
 
 아래와 같이 호출하여 사용
 dispatch(fetchUserById(123));
+```
+
+### thunk 결과 처리
+```javascript
+const onClick = async () => {
+  try {
+    const originalPromiseResult = await dispatch(fetchUserById(userId)).unwrap()
+    // handle result here
+  } catch (rejectedValueOrSerializedError) {
+    // handle error here
+  }
+}
 ```
 
 
@@ -113,11 +122,15 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 
 const fetchUserById = createAsyncThunk(
   'users/fetchById',
-  async (userId: string, thunkAPI) => {
-    const response = await fetch(`https://reqres.in/api/users/${userId}`, {
-      signal: thunkAPI.signal, // 이것을 사용
-    });
-    return await response.json();
+  async (userId: string, {signal}) => { //thunkAPI.signal 를 사용
+    const source = axios.CancelToken.source();
+
+    //  promise.abort() 가 호출될 때 특정 함수가 실행되도록 작성 가능
+    signal.addEventListener('abort', () => source.cancel());
+    const response = await axios.get(`https://reqres.in/api/users/${userId}`, {
+      cancelToken: source.token,
+    })
+    return response.data
   }
 );
 ```
