@@ -28,7 +28,21 @@
       - Comp2.js
     - 페이지명.js → 하위 Component를 합쳐서 최종적으로 보이는 view
 
+# 메모이제이션
+```javascript
+import { createSelector } from '@reduxjs/toolkit'
 
+const todosSelector = (state) => state.todos;
+const undoneTodos = createSelector(
+  todosSelector,  // 이 결과가 변경된 경우에만 값을 다시 구함. 그게 아니면 기존 값을 재활용
+  (todos) => todos.filter((todo) => !todo.done)
+);
+
+function UndoneTasks() { 
+   const tasks = useSelector(undoneTodos);
+}
+
+```
 
 
 
