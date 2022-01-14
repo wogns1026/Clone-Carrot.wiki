@@ -5,16 +5,16 @@
 
 
 # 구조
-뷰와 컨트롤러를 분리 한다.
-- 컨트롤러 : 모두 Custom Hook으로 제작한다.
+## 뷰와 컨트롤러를 분리
+- `컨트롤러` : 모두 Custom Hook으로 제작한다.
   - 모든 데이터는 Redux에 저장되고 Redux를 거쳐서 불러온다.
-- 뷰 : Hook으로 부터 전달 받은 결과를 출력만 한다.
+- `뷰` : Hook 으로 부터 전달 받은 결과를 출력만 한다.
 
-(공용)
+## 디렉토리 구조
 - hooks : 공용으로 전 범위에 사용될 수 있는 기능
 - Components : 공용으로 사용되는 템플릿 형태의 컴포넌트 
 - redux
-  - modules : 각 페이지 별 slice를 이곳에 작성
+  - modules : 각 페이지 별 Redux slice를 이곳에 작성
     - module1.js
     - module2.js
   - configureStore.js : 리덕스 스토어 설정 파일
