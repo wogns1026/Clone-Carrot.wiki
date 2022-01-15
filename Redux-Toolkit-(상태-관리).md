@@ -171,9 +171,9 @@ dispatch(fetchUserById(123));
 ```
 
 ### thunk 결과 처리
-1. redux slice 를 작성하는 곳에서 처리
+1.redux slice 를 작성하는 곳에서 처리
 `extraReducers`에 builder 패턴으로 작성
-2. 호출 부분에서 처리
+2.호출 부분에서 처리
 결과에 따라 hook을 호출해야 한다거나 하는 특수한 케이스에서 이렇게 처리해야 했음.
 왜냐면 `extraReducers` 여기 안에서 hook 호출이 안됨...
 ```javascript
