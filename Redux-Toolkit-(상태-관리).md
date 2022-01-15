@@ -177,14 +177,14 @@ dispatch(fetchUserById(123));
 - 결과에 따라 hook을 호출해야 한다거나 하는 특수한 케이스에서 이렇게 처리해야 했음.
 - `extraReducers` 여기 안에서 hook 호출이 안됨
 ```javascript
-const onClick = async () => {
-  try {
-    const originalPromiseResult = await dispatch(fetchUserById(userId)).unwrap()
-    // handle result here
-  } catch (rejectedValueOrSerializedError) {
-    // handle error here
-  }
-}
+ dispatch(fetchUserById(userId))
+    .unwrap()
+    .then((originalPromiseResult) => {
+      // handle result here
+    })
+    .catch((rejectedValueOrSerializedError) => {
+      // handle error here
+    })
 ```
 
 
