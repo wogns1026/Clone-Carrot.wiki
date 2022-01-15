@@ -108,8 +108,29 @@ createSlice 내부 extraReducers에 작성한다.
       state.entities.push(action.payload);
     })
   },
+```
 
-아래와 같이 호출하여 사용
+### Builder 패턴
+Builder callback의 주요 메서드
+```javascript
+createReducer(initialState, builderCallback)
+```
+```javascript
+builder.addCase(actionCreator, reducer)
+액션 타입과 맵핑되는 케이스 리듀서를 추가하여 액션을 처리합니다. addMatcher 또는 addDefaultCase 메서드 보다 먼저 작성되어야 합니다.
+```
+```javascript
+builder.addMatcher(matcher, reducer)
+새로 들어오는 모든 액션에 대해서 주어진 패턴과 일치하는지 확인하고 리듀서를 실행합니다.
+```
+```javascript
+builder.addDefaultCase(reducer)
+그 어떤 케이스 리듀서나 매처 리듀서도 실행되지 않았다면, 기본 케이스 리듀서가 실행됩니다.
+```
+
+
+### 호출
+```javascript
 dispatch(fetchUserById(123));
 ```
 
@@ -149,7 +170,6 @@ const fetchUserById = createAsyncThunk(
   }
 );
 ```
-
 
 ### 비동기 실행 중 취소
 promise의 abort() 사용
