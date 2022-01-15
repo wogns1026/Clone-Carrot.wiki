@@ -28,7 +28,24 @@
       - Comp2.js
     - 페이지명.js → 하위 Component를 합쳐서 최종적으로 보이는 view
 
+
+# Hook (react-redux 7버전 이후로 사용가능)
+`useSelector`   
+- connect함수를 이용하지 않고 리덕스의 state를 조회할 수 있다.
+- 리턴 값이 다를 경우 자동으로 리랜더링 처리를 한다.
+- 리턴 값이 같을 경우 리랜더링 처리를 하지 않는다.
+- 따라서 최대한 구체적인 값(이왕이면 원시 값)을 리턴 하도록 만드는 것이 리랜더링을 줄이는 방법이 된다.
+
+`useDispatch`
+- 생성한 action을 useDispatch를 통해 발생 시킬 수 있다
+- 만들어둔 액션 생성 함수를 import한다.
+
+
+
 # 메모이제이션
+`createSelector`   
+스토어를 자동으로 구독하고 있기 때문에 상태 트리가 갱신되어 컴포넌트를 다시 render 해야 되는 경우 매번 새로운 인스턴스를 생성
+
 ```javascript
 import { createSelector } from '@reduxjs/toolkit'
 
@@ -42,12 +59,25 @@ function UndoneTasks() {
    const tasks = useSelector(undoneTodos);
 }
 
+아래와 같이 두 값을 합성해서도 메모이제이션 가능
+```javascript
+const totalSelector = createSelector(
+  subtotalSelector,
+  taxSelector,
+  (subtotal, tax) => ({ total: subtotal + tax })
+)
+```
+
 ```
 
 
 
 ---
 # 비동기 처리 
+`createAsyncThunk`   
+createAction의 비동기 버전을 위해서 제안되었습니다. 
+액션 타입 문자열과 프로미스를 반환하는 콜백 함수를 인자로 받아서 
+주어진 액션 타입을 접두어로 사용하는 프로미스 생명 주기 기반의 액션 타입을 생성합니다.
 
 ### thunk 만들기
 ```javascript
@@ -99,6 +129,8 @@ idGenerator(): string
   - rejectedValue(value)의 반환 값을 `rejected`액션에 담아 디스패치
   - rejectedValue(value)가 없거나 반환 값이 없으면 action.error 값처럼 오류의 직렬화된 버전을 `rejected` 액션에 담아 디스패치
 
+
+
 ### thunk 사용하기
 createSlice 내부 extraReducers에 작성한다.
 ```javascript
@@ -109,6 +141,11 @@ createSlice 내부 extraReducers에 작성한다.
     })
   },
 ```
+
+### extraReducers
+createSlice가 생성한 액션 타입 외 다른 액션 타입에 응답할 수 있도록 합니다. 
+슬라이스 리듀서에 맵핑된 내부 액션 타입이 아니라, 외부의 액션을 참조하려는 의도를 가지고 있습니다.
+
 
 ### Builder 패턴
 Builder callback의 주요 메서드
@@ -128,13 +165,17 @@ builder.addDefaultCase(reducer)
 그 어떤 케이스 리듀서나 매처 리듀서도 실행되지 않았다면, 기본 케이스 리듀서가 실행됩니다.
 ```
 
-
 ### 호출
 ```javascript
 dispatch(fetchUserById(123));
 ```
 
 ### thunk 결과 처리
+1. redux slice 를 작성하는 곳에서 처리
+`extraReducers`에 builder 패턴으로 작성
+2. 호출 부분에서 처리
+결과에 따라 hook을 호출해야 한다거나 하는 특수한 케이스에서 이렇게 처리해야 했음.
+왜냐면 `extraReducers` 여기 안에서 hook 호출이 안됨...
 ```javascript
 const onClick = async () => {
   try {
