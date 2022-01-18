@@ -338,8 +338,6 @@ export default function configureStore() {
   return { store, persistor };
 };
 
-// 호출부에서는 아래와 같이 사용해야 함 
-const { store, persistor } = configureStore()
 ```
 
 
@@ -351,11 +349,14 @@ import ReactDOM from "react-dom";
 import App from "./Components/App";
 import { ThemeProvider } from "styled-components";
 import { Provider } from "react-redux";
-import { store, persistor } from "redux/configureStore";
+import { configureStore } from "redux/configureStore";
 import { PersistGate } from "redux-persist/integration/react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import theme from "styles/theme";
+
+// 아래처럼 함수 실행 결과를 받아서 사용해야 함. store, persistor 를 다이렉트로 못 가져옴
+const { store, persistor } = configureStore()
 
 ReactDOM.render(
   <Provider store={store}>
