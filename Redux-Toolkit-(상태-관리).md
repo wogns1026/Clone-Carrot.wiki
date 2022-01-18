@@ -285,6 +285,25 @@ import storage from 'redux-persist/lib/storage
 import storageSession from 'redux-persist/lib/storage/session
 ```
 
+### combineReducers로 리듀서 묶어주기
+```javascript
+import sellerInfo from "./modules/sellerInfo";
+import board from "./modules/board";
+import review from "./modules/review";
+import article from "./modules/article";
+import search from "./modules/search";
+import user from "./modules/user";
+import { combineReducers } from "@reduxjs/toolkit";
+
+export const rootReducer = combineReducers({
+  board,
+  review,
+  sellerInfo,
+  article,
+  search,
+  user,
+});
+```
 ### persist store 정의
 ```javascript
 import logger from "redux-logger";
