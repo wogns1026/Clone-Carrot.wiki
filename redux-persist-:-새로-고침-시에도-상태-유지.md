@@ -83,30 +83,17 @@ export const rootReducer = combineReducers({
 ```javascript
 import logger from "redux-logger";
 import { configureStore } from "@reduxjs/toolkit";
-import userReducer from "./modules/user";
 import storageSession from "redux-persist/lib/storage/session";
+
 import { persistStore, persistReducer } from "redux-persist";
-import rootReducer from "./rootReducer";
+import { rootReducer } from "./rootReducer";
 
 const persistConfig = {
-  key: "root",              // localStorage에 저장합니다.
-  storage: storageSession,  // sessionStorage에 저장
-  whitelist: [userReducer], // 적용 대상목록
-  // blacklist: [""],       // 제외 대상목록
+  key: "root", // localStorage에 저장합니다.
+  storage: storageSession, // sessionStorage에 저장
+  whitelist: ["user"], // 적용 대상목록 - reducer를 넣는게 아니라 reducer이름을 문자열로 넣어야한다!
+  // blacklist: [""], // 제외 대상목록
 };
-
-const enhancedReducer = persistReducer(persistConfig, rootReducer);
-
-export const getStore = () => {
-  const store = configureStore({
-    reducer: enhancedReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),
-    devTools: process.env.NODE_ENV !== "production", //  개발자 도구 on/off
-  });
-
-  const persistor = persistStore(store);
-  return { store, persitor };
-}
 // store는 Provider에 전달하여 리덕스 스토어를 사용하기 위함이고
 // persistor는 PersistGate에 전달하여 로컬/세션 스토리지를 사용하기 위함
 ```
