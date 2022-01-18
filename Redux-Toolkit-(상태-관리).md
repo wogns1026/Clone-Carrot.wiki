@@ -315,6 +315,34 @@ export { store, persistor };
 // persistor는 PersistGate에 전달하여 로컬/세션 스토리지를 사용하기 위함
 ```
 
+`주의` 아래와 같이 사용하면 Error 발생
+저장하지 않은 변수를 export 하면 안됨
+
+// did not work
+```javascript
+export default () => {
+const store = createStore(pReducer, middleware);
+const persistor = persistStore(store);
+return { store, persistor };
+};
+```
+// did not work
+```javascript
+export const store = createStore(pReducer, middleware);
+export const persistor = persistStore(store);
+
+// did work
+export default function configureStore() {
+  const store = createStore(enhancedReducer);
+  const persistor = persistStore(store);
+  return { store, persistor };
+};
+
+// 호출부에서는 아래와 같이 사용해야 함 
+const { store, persistor } = configureStore()
+```
+
+
 ### persist store 사용
 ```javascript
 // src/index.js
