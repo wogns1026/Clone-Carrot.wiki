@@ -295,10 +295,10 @@ import { persistStore, persistReducer } from "redux-persist";
 import rootReducer from "./rootReducer";
 
 const persistConfig = {
-  key: "root", // localStorage에 저장합니다.
-  storageSession, // sessionStorage에 저장
+  key: "root",              // localStorage에 저장합니다.
+  storage: storageSession,  // sessionStorage에 저장
   whitelist: [userReducer], // 적용 대상목록
-  // blacklist: [""], // 제외 대상목록
+  // blacklist: [""],       // 제외 대상목록
 };
 
 const enhancedReducer = persistReducer(persistConfig, rootReducer);
