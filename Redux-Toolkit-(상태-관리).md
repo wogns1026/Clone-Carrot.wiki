@@ -303,20 +303,21 @@ const persistConfig = {
 
 const enhancedReducer = persistReducer(persistConfig, rootReducer);
 
-const store = configureStore({ // 이렇게 안하고 combineStore 해도 된다.
-  reducer: enhancedReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),
-  devTools: process.env.NODE_ENV !== "production", //  개발자 도구 on/off
-});
-const persistor = persistStore(store);
+export const getStore = () => {
+  const store = configureStore({
+    reducer: enhancedReducer,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),
+    devTools: process.env.NODE_ENV !== "production", //  개발자 도구 on/off
+  });
 
-export { store, persistor }; 
+  const persistor = persistStore(store);
+  return { store, persitor };
+}
 // store는 Provider에 전달하여 리덕스 스토어를 사용하기 위함이고
 // persistor는 PersistGate에 전달하여 로컬/세션 스토리지를 사용하기 위함
 ```
 
-`주의` 아래와 같이 사용하면 Error 발생
-저장하지 않은 변수를 export 하면 안됨
+`주의` 아래와 같이 사용하면 저장되지 않은 변수를 export 한 것이라서 Error 발생
 
 // did not work
 ```javascript
