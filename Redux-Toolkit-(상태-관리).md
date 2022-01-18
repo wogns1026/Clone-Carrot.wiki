@@ -241,3 +241,69 @@ const fetchUserById = createAsyncThunk(
   }
 );
 ```
+
+
+# 새로 고침 시에도 상태 유지
+
+### 원리
+1.App 이 불러와졌을 때 로컬스토리지에 있던 유저 정보 사용
+2.서버에 현재 로그인 상태 재검증
+3.서버가 응답한 로그인 정보로 업데이트
+4.만약에 토큰이 만료되었을 시에는, 재로그인 요청
+
+
+### redux-persist
+- localStorage 또는 session에 저장하고자 하는 reducer state를 저장하여, 새로고침 하여도 저장공간에 있는 데이터를 redux에 불러오는 방식
+- localStorage에 저장
+```javascript
+import storage from 'redux-persist/lib/storage
+```
+- session Storage에 저장
+```javascript
+import storageSession from 'redux-persist/lib/storage/session
+```
+
+### persist store 정의
+```javascript
+import { combineReducers } from "redux";
+➊ import { persistReducer } from "redux-persist";
+➋ import storage from "redux-persist/lib/storage"; // localstorage 임
+➌ const persistConfig = {
+  key: "root",                        // localStorage에 저장합니다.
+  storage,                            // localstorage에 저장
+  whitelist: ["리듀서명1","리듀서명2"] // 적용 대상목록
+  blacklist: ["리듀서명3"]            // 제외 대상목록
+};
+
+const rootReducer = combineReducers({
+  리듀서명1,
+  리듀서명2,
+  리듀서명3,
+});
+
+➍ export default persistReducer(persistConfig, rootReducer);
+```
+
+### persist store 사용
+```javascript
+// src/index.js
+
+import React from "react";
+import ReactDOM from "react-dom";
+import { createStore, applyMiddleware, compose } from "redux";
+import { Provider } from "react-redux";
+➊ import { persistStore } from "redux-persist";
+➋ import { PersistGate } from "redux-persist/integration/react";
+import configureStore from "./store";
+const store = createStore(rootReducer);
+➌ const persistor = persistStore(store);
+import App from "./App";
+
+const Root = () => (
+  <Provider store={store}>
+    ➍ <PersistGate loading={null} persistor={persistor}> // 이걸 신규로 추가
+      <App />
+    </PersistGate>
+  </Provider>
+);
+```
