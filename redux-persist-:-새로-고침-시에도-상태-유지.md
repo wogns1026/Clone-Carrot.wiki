@@ -111,7 +111,7 @@ export const getStore = () => {
 // persistor는 PersistGate에 전달하여 로컬/세션 스토리지를 사용하기 위함
 ```
 
-`주의 아래와 같이 사용하면 저장되지 않은 변수를 export 한 것이라서 Error 발생`
+경고 ! 아래와 같이 사용하면 저장되지 않은 변수를 export 한 것이라서 Error 발생!!!
 
 // did not work
 ```javascript
@@ -126,14 +126,6 @@ return { store, persistor };
 export const store = createStore(pReducer, middleware);
 export const persistor = persistStore(store);
 ```
-// did work
-```javascript
-export default function configureStore() {
-  const store = createStore(enhancedReducer);
-  const persistor = persistStore(store);
-  return { store, persistor };
-};
-
 ```
 
 
@@ -156,7 +148,7 @@ const { persistor, store } = getStore();
 
 ReactDOM.render(
   <Provider store={store}>
-    <PersistGate loading={null} persistor={persistor}>
+    <PersistGate loading={null} persistor={persistor}> // 이 구문이 추가됨
       <React.StrictMode>
         <ThemeProvider theme={theme}>
           <App />
