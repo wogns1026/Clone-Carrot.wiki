@@ -240,6 +240,8 @@ const fetchUserById = createAsyncThunk(
 
 
 # 새로 고침 시에도 상태 유지
+- 자동로그인을 원하면 localStorage를 사용 
+- 브라우저를 닫으면 로그인이 풀리는 것을 원하면 sessionStorage를 사용
 
 ### 원리
 1.App 이 불러와졌을 때 로컬스토리지에 있던 유저 정보 사용
@@ -247,6 +249,30 @@ const fetchUserById = createAsyncThunk(
 3.서버가 응답한 로그인 정보로 업데이트
 4.만약에 토큰이 만료되었을 시에는, 재로그인 요청
 
+### 웹 스토리지 객체(web storage object) 개념 이해
+- localStorage와 sessionStorage는 브라우저 내에 키-값 쌍을 저장
+- 서버로 전송되지 않습니다. 그래서 쿠키보다 많은 데이터 저장 가능.
+- 도메인·프로토콜·포트로 정의되는 오리진(origin)에 묶여있어서 프로토콜과 서브 도메인이 다르면 데이터에 접근불가
+
+### 메서드, 프로퍼티
+- 두 스토리지 객체는 동일한 메서드와 프로퍼티를 제공합니다.
+- setItem(key, value) – 키-값 쌍을 보관합니다.
+- getItem(key) – 키에 해당하는 값을 받아옵니다.
+- removeItem(key) – 키와 해당 값을 삭제합니다.
+- clear() – 모든 것을 삭제합니다.
+- key(index) – 인덱스(index)에 해당하는 키를 받아옵니다.
+- length – 저장된 항목의 개수를 얻습니다.
+
+### localStorage
+- 오리진(domain/port/protocol)이 같은 경우 데이터는 모든 탭과 창에서 공유됩니다.
+- 오리진만 같다면 url 경로는 달라도 동일한 결과를 볼 수 있습니다.
+- 브라우저나 OS가 재시작하더라도 데이터가 파기되지 않습니다.
+
+### sessionStorage
+- 현재 떠 있는 탭 내에서만 유지됩니다.
+- 같은 페이지여도 탭이 다르면 다른 곳에 저장됩니다.
+- 하나의 탭에 여러 iframe이 떠 있는 경우 동일 오리진에서 왔다고 취급하여 sessionStorage 공유됨
+- 새로 고침할 때 sessionStorage에 저장된 데이터는 사라지지 않습니다. 하지만 탭을 닫고 새로 열 때는 사라집니다.
 
 ### redux-persist
 - localStorage 또는 session에 저장하고자 하는 reducer state를 저장하여, 새로고침 하여도 저장공간에 있는 데이터를 redux에 불러오는 방식
