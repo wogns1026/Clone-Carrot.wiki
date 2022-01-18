@@ -287,45 +287,60 @@ import storageSession from 'redux-persist/lib/storage/session
 
 ### persist store 정의
 ```javascript
-import { combineReducers } from "redux";
-➊ import { persistReducer } from "redux-persist";
-➋ import storage from "redux-persist/lib/storage"; // localstorage 임
-➌ const persistConfig = {
-  key: "root",                        // localStorage에 저장합니다.
-  storage,                            // localstorage에 저장
-  whitelist: ["리듀서명1","리듀서명2"],// 적용 대상목록
-  blacklist: ["리듀서명3"]            // 제외 대상목록
+import logger from "redux-logger";
+import { configureStore } from "@reduxjs/toolkit";
+import userReducer from "./modules/user";
+import storageSession from "redux-persist/lib/storage/session";
+import { persistStore, persistReducer } from "redux-persist";
+import rootReducer from "./rootReducer";
+
+const persistConfig = {
+  key: "root", // localStorage에 저장합니다.
+  storageSession, // sessionStorage에 저장
+  whitelist: [userReducer], // 적용 대상목록
+  // blacklist: [""], // 제외 대상목록
 };
 
-const rootReducer = combineReducers({
-  리듀서명1,
-  리듀서명2,
-  리듀서명3,
-});
+const enhancedReducer = persistReducer(persistConfig, rootReducer);
 
-➍ export default persistReducer(persistConfig, rootReducer);
+const store = configureStore({ // 이렇게 안하고 combineStore 해도 된다.
+  reducer: enhancedReducer,
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),
+  devTools: process.env.NODE_ENV !== "production", //  개발자 도구 on/off
+});
+const persistor = persistStore(store);
+
+export { store, persistor }; 
+// store는 Provider에 전달하여 리덕스 스토어를 사용하기 위함이고
+// persistor는 PersistGate에 전달하여 로컬/세션 스토리지를 사용하기 위함
 ```
 
 ### persist store 사용
 ```javascript
 // src/index.js
-
 import React from "react";
 import ReactDOM from "react-dom";
-import { createStore, applyMiddleware, compose } from "redux";
+import App from "./Components/App";
+import { ThemeProvider } from "styled-components";
 import { Provider } from "react-redux";
-➊ import { persistStore } from "redux-persist";
-➋ import { PersistGate } from "redux-persist/integration/react";
-import configureStore from "./store";
-const store = createStore(rootReducer);
-➌ const persistor = persistStore(store);
-import App from "./App";
+import { store, persistor } from "redux/configureStore";
+import { PersistGate } from "redux-persist/integration/react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import theme from "styles/theme";
 
-const Root = () => (
+ReactDOM.render(
   <Provider store={store}>
-    ➍ <PersistGate loading={null} persistor={persistor}> // 이걸 신규로 추가
-      <App />
+    <PersistGate loading={null} persistor={persistor}> // 이것을 추가한다.
+      <React.StrictMode>
+        <ThemeProvider theme={theme}>
+          <App />
+          <ToastContainer />
+        </ThemeProvider>
+      </React.StrictMode>
     </PersistGate>
-  </Provider>
+  </Provider>,
+  document.getElementById("root")
 );
+
 ```
