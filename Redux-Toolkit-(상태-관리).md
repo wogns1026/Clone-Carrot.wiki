@@ -293,7 +293,7 @@ import { combineReducers } from "redux";
 ➌ const persistConfig = {
   key: "root",                        // localStorage에 저장합니다.
   storage,                            // localstorage에 저장
-  whitelist: ["리듀서명1","리듀서명2"] // 적용 대상목록
+  whitelist: ["리듀서명1","리듀서명2"],// 적용 대상목록
   blacklist: ["리듀서명3"]            // 제외 대상목록
 };
 
