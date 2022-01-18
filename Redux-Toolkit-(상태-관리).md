@@ -68,10 +68,6 @@ const totalSelector = createSelector(
 )
 ```
 
-```
-
-
-
 ---
 # 비동기 처리 
 `createAsyncThunk`   
