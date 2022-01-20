@@ -30,6 +30,7 @@
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Redux-Toolkit-:-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC">Redux Toolkit : 상태 관리</li>
     <ul>
         <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80">redux-persist : 새로 고침 시에도 상태 유지</li>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query">RTK Query : 비동기 요청, 캐싱</li>
     </ul>
 </ul>
 
