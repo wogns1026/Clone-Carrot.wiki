@@ -113,7 +113,13 @@ export default function App() {
   // 혹은 useQuery 사용 : 유틸리티 불리언 값인 isLoading, isFetching, isSuccess, isError 로 가장 최근의 요청에 대한 값을 제공
 ```
 
+### 요청 과정 예시
+- 순서대로 data, error, isLoading, isFetching의 결과
+- 최초 fetch하면 isLoading, isFetching 모두 true → false
+- 동일 데이터 fetch하면 그대로
+- 다른 데이터 fetch하면 isLoading은 그대로 isFetching 이 false → true → false
 
+![image](https://user-images.githubusercontent.com/89284542/150451051-1b5c8736-990f-439c-b9c0-d34b0ce3edfe.png)
 
 
 
