@@ -172,3 +172,43 @@ export default function App() {
 
 
 
+---
+### Hook
+
+### 값 가져오기 (useQuery)
+
+useQuery (자동 fetch 후 자동 캐시된 데이터 refetch)
+- `useQuerySubscription` 와 `useQueryState`를 합성한 기본 후크 
+- `useQueryState` 끝점에서 데이터 가져오기를 자동으로 트리거하고 구성 요소를 캐시된 데이터에 '구독'합니다.
+- Redux 저장소에서 요청 상태와 캐시된 데이터를 읽습니다.
+
+useQuerySubscription (자동 fetch 후 수동 refetch ???)
+- refetch 함수를 반환하고 모든 후크 옵션을 허용합니다. 
+- 끝점에서 데이터 가져오기를 자동으로 트리거하고 구성 요소를 캐시된 데이터에 '구독'합니다.
+
+useQueryState ()
+- 쿼리 상태를 반환하고 skip과 selectFromResult를 수락 합니다.
+- Redux 저장소에서 요청 상태와 캐시된 데이터를 읽습니다.
+
+useLazyQuery (수동 fetch 후 수동 캐시된 데이터 refetch)
+- fetch함수, 쿼리 결과 및 마지막 약속 정보 가 포함된 튜플을 반환합니다 .
+- `useQuery`와 유사하지만 데이터 가져오기가 발생하는 시기를 수동으로 제어합니다.
+
+useLazyQuerySubscription (수동 fetch)
+- fetch함수와 마지막 쿼리 결과가 있는 튜플을 반환합니다 .
+- `useQuerySubscription` 와 유사하지만 데이터 가져오기가 발생하는 시기를 수동으로 제어합니다.
+실제로 다음 useQuery과 같은 표준 기반 후크 useGet
+
+### 값 변경하기 (useMutaion)
+다음의 hook return 제공
+- 참고로 `mutation`이란 서버에서 새 데이터를 가져와서 구 데이터를 덮어썼다는 뜻이다.
+- data
+  - 최신 트리거 응답에서 반환된 데이터가 있는 경우 동일한 후크 인스턴스에서 후속 트리거가 호출되면 새 데이터가 수신될 때까지 정의되지 않은 값을 반환합니다. 
+  - 새 데이터로의 원활한 전환을 위해 이전 응답 데이터가 필요한 경우 구성 요소 수준 캐싱을 고려하십시오.
+- error - 존재하는 경우 오류 결과.
+- isUninitialized - true인 경우 mutation가 아직 발생하지 않았음을 나타냅니다.
+- isLoading - true인 경우 mutation가 발생했으며 응답을 기다리고 있음을 나타냅니다.
+- isSuccess - true인 경우 마지막으로 실행된 mutation에 성공적인 요청의 데이터가 있음을 나타냅니다.
+- isError - true인 경우 마지막 mutation가 실행되어 오류 상태가 발생했음을 나타냅니다.
+- reset - 후크를 원래 상태로 되돌리고 캐시에서 현재 결과를 제거하는 방법
+
