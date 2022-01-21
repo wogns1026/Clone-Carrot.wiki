@@ -36,6 +36,55 @@
 - setupListeners()
   - refetchOnMount와 refetchOnReconnect기능을 위해 사용되는 유틸리티입니다.
 
+### 캐시
+- 구독 시간 keepUnusedDataFor
+  - 기본적으로 구독자 참조 수가 0에 도달한 후 60초(1분)간 캐시 유지
+  - 전체 endpoints에 글로벌하게 설정해줄 수도 있고, 각 endpoints별로도 설정 가능
+```javascript
+export const api = createApi({
+  baseQuery: fetchBaseQuery({ baseUrl: '/' }),
+  // global configuration for the api
+  keepUnusedDataFor: 30,
+  endpoints: (builder) => ({
+    getPosts: builder.query({
+      query: () => `posts`,
+      // configuration for an individual endpoint, overriding the api setting
+      keepUnusedDataFor: 5,
+    }),
+  }),
+})
+  ```
+### 데이터 호출 시기
+도대체 데이터를 언제 가져오는가?
+- use~Query hook 선언된 컴포넌트가 마운트되는 순간
+- 여러 파일에서 hook 선언해도 단 1회만 데이터 fetch하여 공유
+
+데이터를 바로 가져오기 싫은경우
+- hook에 {skip : true} 를 넣어주면 된다.
+```javascript
+const { data, error, isLoading, isUninitialized } = useGetPokemonByNameQuery(name, { skip } );
+```
+매번 들고오기
+- 선언된 모든 hook 마다 매번 fetech하는 것을 구현하고 싶을땐
+```javascript
+refetchOnMountOrArgChange=true
+```
+강제로 들고오기
+- hook에서 가져올 수 있는 refetch 값으로 강제적으로 제어 가능
+```javascript
+const { refetch } = useGetPokemonByNameQuery(name);
+```
+
+특수한 조건에서 가져오기
+- 윈도우 창 포커스 시 refetch
+```javascript
+refetchOnFocus: true,
+```
+- 네트워크 재연결 시 refetch
+```javascript
+refetchOnReconnect: true,
+```
+
 ---
 ## 실무 
 
