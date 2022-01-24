@@ -10,11 +10,15 @@
   </ul>
 
 <h1> 📃 Scrum </h1>
-  <ul>
+<h3> 2021 </h3>
+  <ul> 
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/12.07-%EC%8A%A4%ED%81%AC%EB%9F%BC">12.07 스크럼</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/12.14-%EC%8A%A4%ED%81%AC%EB%9F%BC">12.14 스크럼</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/12-21-%EC%8A%A4%ED%81%AC%EB%9F%BC">12.21 스크럼</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/12.30-%EC%8A%A4%ED%81%AC%EB%9F%BC">12.30 스크럼</li>
+  </ul>
+<h3> 2022 </h3>
+  <ul>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/01.04-%EC%8A%A4%ED%81%AC%EB%9F%BC">01.04 스크럼</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/01.11-%EC%8A%A4%ED%81%AC%EB%9F%BC">01.11 스크럼</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/01.19-%EC%8A%A4%ED%81%AC%EB%9F%BC">01.19 스크럼</li>
