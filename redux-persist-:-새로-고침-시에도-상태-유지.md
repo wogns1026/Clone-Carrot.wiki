@@ -113,7 +113,6 @@ return { store, persistor };
 export const store = createStore(pReducer, middleware);
 export const persistor = persistStore(store);
 ```
-```
 
 
 ### persist store 사용
@@ -146,5 +145,4 @@ ReactDOM.render(
   </Provider>,
   document.getElementById("root")
 );
-
 ```
