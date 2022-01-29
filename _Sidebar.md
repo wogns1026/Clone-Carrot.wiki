@@ -32,10 +32,14 @@
 <h3> 📒<a href="https://github.com/wogns1026/Clone-Carrot/wiki/FE-%EC%9D%B4%EB%B2%88-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%A0-%EA%B2%83">Front-end</h3>
 <ul>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Get-Post%EC%9A%94%EC%B2%AD-%EB%B0%A9%EB%B2%95---pageable-%EA%B0%9D%EC%B2%B4">Get Post요청 방법 pageable 객체</li>
-    <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Redux-Toolkit-:-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC">Redux Toolkit : 상태 관리</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Redux-Toolkit-:-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC">Redux Toolkit</li>
     <ul>
-        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80">redux-persist : 새로 고침 시에도 상태 유지</li>
-        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query">RTK Query : 비동기 요청, 캐싱</li>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80">redux-persist</li>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query">RTK Query</li>
+    <ul>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query-:-%EA%B0%92-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0">조회 Query</li>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query-:-%EA%B0%92-%EC%88%98%EC%A0%95%ED%95%98%EA%B8%B0">변경 Mutation</li>
+    </ul>
     </ul>
 </ul>
 
