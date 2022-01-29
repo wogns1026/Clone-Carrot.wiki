@@ -1,45 +1,67 @@
 # RTK Query
-### 소개
-- 웹 애플리케이션에서 데이터를 로딩하는 흔한 케이스를 간단하게하는 진보된 데이터 패칭, 캐싱 툴
-- RTK의 API들은 createSlice와 createAsyncThunk를 확장해서 만들어졌습니다.
-- @reduxjs/toolkit 패키지의 추가적인 애드온으로 포함되어 있습니다.
-
-### 핵심 기능
-- 어떤 컴포넌트든 같은 쿼리를 구독하면 항상 같은 데이터를 사용할 수 있도록 보장합니다. 
-- 자동으로 중복 요청을 제거하기 때문에 진행중인 요청과 성능 최적화에 대해서 걱정할 필요가 없습니다.
 
 ### 언제 사용하는가?
-- 이미 Redux 어플리케이션을 가지고 있고 이미 작성된 데이터 패칭 로직을 단순화시키기 위해서
-- Redux DevTools를 이용해서 상태의 히스토리 변화를 보고싶어서 (모든 액션들이 Redux DevTools에서보여짐)
-- Redux 생태계에 RTK Query 기능을 통합시키고싶어서
-- 애플리케이션 로직이 React밖에서 동작해야해서
+- Redux를 사용하는 환경 에서 데이터 fetching 로직 단순화, View와 로직 분리
+- Redux DevTools를 이용해서 상태의 히스토리 변화를 보고싶을때 (모든 액션들이 Redux DevTools에서보여짐)
 
-### swr, react-query 과 다른 점?
-- swr, react-query와 다르게 전체 API를 한 곳에서 정의함
-- 한 곳에서 관리하면 캐시 무효화, 공통 앱 설정 등을 관리하기 쉬움
+### 기능
+- `구독(공유)` : 동일 쿼리 구독하면 동일 데이터 보장
+- `자동 Refetch` : 데이터 변경 시 자동으로 최신 데이터를 받아옴
+- `캐싱(중복 요청 제거 / 성능최적화)` : 한 번만 서버에 요청하고 캐시 데이터를 반환
+- `테그시스템` : 같은 쿼리여도 테그가 다르면 각각 다른 결과가 독립적으로 저장됨
+- `자동 Hook 생성` : 쿼리 상태(결과 값, 에러 값)와 요청 상태(쿼리전, 로딩중, 패치중, 성공, 에러)를 반환하는 Hook 생성
+  - 데이터 fetch 시 매번 loading state를 따로 작성하지 않아도 됨
+
+### 비교
+`fetch 라이브러리 사용한 방법`
+```javascript
+const { data } = axios 등을 통해 비동기 fetch
+
+const [loading, setLoading] = useState(true);
+useEffect(()=>if(data) setLoading(false),[]);
+```
+
+`Redux + fetch 라이브러리 사용한 방법`
+```javascript
+createAsyncThunk 를 통해 비동기 fetch
+createSlice 내부에서 Thunk 결과 상태(pending, fulfilled, rejected)에 따라 State 업데이트 구문 작성
+
+const [loading, setLoading] = useState(true);
+useEffect(()=>if(data) setLoading(false),[]);
+```
+
+`RTK Query 사용한 방법`
+```javascript
+const { data, isLoading } = useSomeQuery();
+```
 
 
 
+### 규칙
+1. 동일 서버에서 요청되는 Base URL이 같은 모든 앤드포인트들은 하나의 createApi에 작성   
+※ 여러 서버인 경우 각 서버에 대해 별도의 API 조각을 만들 수 있음
 
-## 이론
-다음의 API 제공
-- createApi()
-  - RTK Query 기능의 코어입니다. 
-  - 데이터를 패치하고 변환하는 설정을 포함해서 엔드포인트들에서 어떻게 데이터를 패치하는지 정의할 수 있습니다. 
-  - 대부분의 케이스에서는 Base URL당 하나의 API 슬라이스를 사용해야 합니다.
-- fetchBaseQuery() 
-  - 간단한 요청을 위한 fetch의 래퍼입니다. 
-  - 대부분의 사용자에게 createApi의 baseQuery로 권장합니다.
-  - axios와 redaxios 등으로 바꿔서 사용해도 상관은 없음
-- ApiProvider 
-  - Redux 스토어를 가지고 있지 않다면 Provider로 사용 가능합니다.
-- setupListeners()
-  - refetchOnMount와 refetchOnReconnect기능을 위해 사용되는 유틸리티입니다.
+
+### API
+`createApi()`
+- fetch, mutation 방법 정의 
+- 동일 Base URL에 하나의 API 슬라이스 사용
+
+`fetchBaseQuery()` 
+- 간단한 요청을 위한 fetch의 래퍼이자 권장 값
+- axios와 redaxios 등으로 바꿔서 사용해도 상관은 없음
+
+`ApiProvider`
+- Redux 스토어를 가지고 있지 않다면 Provider로 사용 가능합니다.
+
+`setupListeners()`
+- refetchOnMount와 refetchOnReconnect기능을 위해 사용되는 유틸리티입니다.
+
 
 ### 캐시
-- 구독 시간 keepUnusedDataFor
-  - 기본적으로 구독자 참조 수가 0에 도달한 후 60초(1분)간 캐시 유지
-  - 전체 endpoints에 글로벌하게 설정해줄 수도 있고, 각 endpoints별로도 설정 가능
+`구독 시간 keepUnusedDataFor`
+- 기본적으로 구독자 참조 수가 0에 도달한 후 60초(1분)간 캐시 유지
+- 전체 endpoints에 글로벌하게 설정해줄 수도 있고, 각 endpoints별로도 설정 가능
 ```javascript
 export const api = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: '/' }),
@@ -53,33 +75,37 @@ export const api = createApi({
     }),
   }),
 })
-  ```
-### 데이터 호출 시기
-도대체 데이터를 언제 가져오는가?
+```
+
+### 정리
+`데이터 호출 시점`
 - use~Query hook 선언된 컴포넌트가 마운트되는 순간
 - 여러 파일에서 hook 선언해도 단 1회만 데이터 fetch하여 공유
 
-데이터를 바로 가져오기 싫은경우
+`데이터를 바로 가져오기 싫은경우`
 - hook에 {skip : true} 를 넣어주면 된다.
 ```javascript
 const { data, error, isLoading, isUninitialized } = useGetPokemonByNameQuery(name, { skip } );
 ```
-매번 들고오기
+
+`매번 fetch`
 - 선언된 모든 hook 마다 매번 fetech하는 것을 구현하고 싶을땐
 ```javascript
 refetchOnMountOrArgChange=true
 ```
-강제로 들고오기
+
+`강제 fetch`
 - hook에서 가져올 수 있는 refetch 값으로 강제적으로 제어 가능
 ```javascript
 const { refetch } = useGetPokemonByNameQuery(name);
 ```
 
-특수한 조건에서 가져오기
+`특수한 조건에서 가져오기`
 - 윈도우 창 포커스 시 refetch
 ```javascript
 refetchOnFocus: true,
 ```
+
 - 네트워크 재연결 시 refetch
 ```javascript
 refetchOnReconnect: true,
