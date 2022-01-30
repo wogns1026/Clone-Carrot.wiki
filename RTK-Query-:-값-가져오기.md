@@ -102,6 +102,29 @@ type UseQueryResult<T> = {
 }
 ```
 
+### 작성방법
+```javascript
+const baseUrl = "http://~";
+
+export const reviewApi = createApi({
+  reducerPath: "reviewApi",
+  baseQuery: fetchBaseQuery({ baseUrl }),
+  tagTypes: ["Review"],                    // 사용할 테그 목록들 작성
+  endpoints: (build) => ({
+    getReviewById: build.query({
+      query: (id) => ({ url: `/board/dtl/${id}` }),
+      transformResponse: (response, meta, arg) => response.data.reviewList, // 응답 중 원하는 것만 반환
+      providesTags: (result, error, id) => [{ type: "Review", id }], // 데이터 테그를 등록
+    }),
+...
+}
+
+export const {
+  useGetReviewByIdQuery, // use"EndPointName"Query 형태로 작성
+  useRegistReviewMutation,
+  useDeleteReviewMutation,
+} = reviewApi;
+```
 
 
 ### 활용
