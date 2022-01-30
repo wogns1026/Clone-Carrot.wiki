@@ -3,31 +3,61 @@
 ```javascript
 const useQueryResult = api.endpoints.getPosts.useQuery(arg, options)
 const useQueryResult = api.useGetPostsQuery(arg, options)
+type UseQueryResult<T> = {
+  1.Base query state
+  2.Derived request status booleans
+  3.A function to force refetch the query
+}
 ```
 
-`useQuerySubscription` : 데이터 강제 refetch 트리거 제공 (반환 값 없음)
-```javascript
-const { refetch } = api.endpoints.getPosts.useQuerySubscription(arg, options)
-```
 
 `useQueryState` : 최신 Request 상태와 캐시 데이터를 확인
 ```javascript
 const useQueryStateResult = api.endpoints.getPosts.useQueryState(arg, options)
+type UseQueryStateResult<T> = {
+  1.Base query state
+}
 ```
+
+
+
+`useQuerySubscription` : 데이터 강제 refetch 트리거 제공 (반환 값 없음)
+```javascript
+const { refetch } = api.endpoints.getPosts.useQuerySubscription(arg, options)
+type UseQuerySubscriptionResult<T> = {
+  1.A function to force refetch the query
+}
+```
+
 
 `useLazyQuery` : `useLazyQuerySubscription` + `useQueryState`, trigger를 통해 쿼리 수동 실행
 ```javascript
 const [trigger, result, lastPromiseInfo] = api.endpoints.getPosts.useLazyQuery(options)
 const [trigger, result, lastPromiseInfo] = api.useLazyGetPostsQuery(options)
+type UseLazyQueryTrigger<T> = (arg: any) => Promise<QueryResultSelectorResult> {
+}
+type UseQueryStateResult<T> = {
+  1.Base query state
+}
+type UseLazyQueryLastPromiseInfo = {
+  lastArg: any
+}
 ```
+
+
 `useLazyQuerySubscription` : trigger를 통해 쿼리 수동 실행 (반환 값 없음)
 ```javascript
 const [trigger, lastArg] = api.endpoints.getPosts.useLazyQuerySubscription(options)
+- trigger: 호출 시 엔드포인트에 해당하는 데이터를 가져오는 함수
+- lastArg: 트리거 함수를 호출하는 데 사용된 마지막 인수
+type UseLazyQuerySubscriptionTrigger = (arg: any) => void
+
 ```
 
 `usePrefetch` : 데이터 사전 패치
 ```javascript
 const prefetchCallback = api.usePrefetch(endpointName, options)
+type PrefetchCallback = (arg: any, options?: UsePrefetchOptions) => void
 ```
 
 
@@ -35,7 +65,6 @@ const prefetchCallback = api.usePrefetch(endpointName, options)
 
 ---
 ### 옵션 (UseQueryOptions)
-전부 다 살펴볼 수는 없고 대표적인 UseQuery에 대해서만 정리
 ```javascript
 type UseQueryOptions = {
   pollingInterval?: number
@@ -46,6 +75,7 @@ type UseQueryOptions = {
   selectFromResult?: (result: UseQueryStateDefaultResult) => any
 }
 ```
+
 
 ### 반환 값 (useQueryResult)
 - 쿼리 상태(결과 값, 에러 등)와 요청 상태(쿼리전, 로딩중 패치중, 성공, 에러)를 반환한다.
@@ -71,6 +101,8 @@ type UseQueryResult<T> = {
   refetch: () => void // A function to force refetch the query
 }
 ```
+
+
 
 ### 사용예시
 `useQueryState 로 캐시 데이터 존재 여부에 따른 로직 수행`
