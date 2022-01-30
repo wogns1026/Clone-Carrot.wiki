@@ -19,7 +19,7 @@ npx create-react-app 프로젝트명
 
 ### 라우팅
 - [react-router-dom](https://www.npmjs.com/package/react-router-dom) : 라우팅 구현
-  - <Link to="" />
+  - Link to=""
   - const navigate = useNavigate()
   - const {id} = useParams()
   - const {pathname} =useLocation()
