@@ -1,10 +1,13 @@
 ## 사용할 기술 스펙
 
-### 언어
-- Typescript
+### View
+- React + Javascript → `Typescript 적용 예정`
+
+### 로직 (상태관리)
+- Redux → `Redux Toolkit 적용 완료` → `RTK Query 적용 에정`
 
 ### 스타일
-- 테마 스타일 (styled-components)
+- 테마 스타일 (styled-components) → `Story Book 적용 예정`
 - 반응형 디자인 (react-response)
 - Infinity Scroll & Lazy Loading (Intersection Observer)
 
