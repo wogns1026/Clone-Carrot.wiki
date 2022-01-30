@@ -38,7 +38,7 @@
         <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query">RTK Query</li>
     <ul>
         <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query-:-%EA%B0%92-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0">조회 Query</li>
-        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query-:-%EA%B0%92-%EC%88%98%EC%A0%95%ED%95%98%EA%B8%B0">변경 Mutation</li>
+        <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query-:-Mutation(%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)">변경 Mutation</li>
     </ul>
     </ul>
 </ul>
