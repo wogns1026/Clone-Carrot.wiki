@@ -1,4 +1,4 @@
-### Hook 종류
+### Hook
 `useQuery` : `useQuerySubscription` + `useQueryState`, 해당 쿼리 사용된 컴포넌트 마운트시 자동실행
 ```javascript
 const useQueryResult = api.endpoints.getPosts.useQuery(arg, options)
@@ -64,7 +64,7 @@ type PrefetchCallback = (arg: any, options?: UsePrefetchOptions) => void
 
 
 ---
-### 옵션 (UseQueryOptions)
+### 옵션
 ```javascript
 type UseQueryOptions = {
   pollingInterval?: number
@@ -77,7 +77,7 @@ type UseQueryOptions = {
 ```
 
 
-### 반환 값 (useQueryResult)
+### 반환 값
 - 쿼리 상태(결과 값, 에러 등)와 요청 상태(쿼리전, 로딩중 패치중, 성공, 에러)를 반환한다.
 ```javascript
 type UseQueryResult<T> = {
@@ -104,7 +104,7 @@ type UseQueryResult<T> = {
 
 
 
-### 사용예시
+### 활용
 `useQueryState 로 캐시 데이터 존재 여부에 따른 로직 수행`
 ```javascript
 export const useAuthUser = () => {
