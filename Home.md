@@ -15,8 +15,6 @@ Welcome to the Clone-Carrot wiki!
 - [Back-End](https://github.com/wogns1026/Clone-Carrot/wiki/BE---%EC%9D%B4%EB%B2%88-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%A0-%EA%B2%83)
 
 ### 설계
-- [DB](https://github.com/wogns1026/Clone-Carrot/wiki/DB-%EC%84%A4%EA%B3%84)
-- 화면
-  - [메인페이지](https://github.com/wogns1026/Clone-Carrot/issues/3)
-  - [중고거래 인기매물 목록 페이지](https://github.com/wogns1026/Clone-Carrot/issues/7)
-  - [중고거래 매물정보 페이지](https://github.com/wogns1026/Clone-Carrot/issues/9)
+- [DB 테이블](https://github.com/wogns1026/Clone-Carrot/wiki/DB-%EC%84%A4%EA%B3%84)
+- [API 명세](http://localhost:8080/swagger-ui.html)
+- [H2 Console](http://localhost:8080/h2-console)
