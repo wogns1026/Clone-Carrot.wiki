@@ -32,11 +32,11 @@ npx create-react-app 프로젝트명
 ### 상태관리, 서버 Request
 - [react-redux](https://www.npmjs.com/package/react-redux) : 상태관리
 - [react-persist](https://www.npmjs.com/package/redux-persist): 상태유지 (Redux + LocalStorage, SessionStorage)
-[Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80)
+  [Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80)
 - redux-logger : 스토어 상태변화를 로그로 출력하는 미들웨어
 - [@reduxjs/toolkit](https://www.npmjs.com/package/@reduxjs/toolkit) : 상태관리 확장툴
-[공홈](https://redux-toolkit.js.org/)
-[Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query)
+  [공홈](https://redux-toolkit.js.org/)
+  [Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query)
 - [axios](https://www.npmjs.com/package/axios) : 데이터 Request
 
 ### 타입강제
@@ -45,7 +45,7 @@ npx create-react-app 프로젝트명
 
 ### 백앤드
 - [firebase](https://www.npmjs.com/package/firebase) : 전화번호/Google 인증 구현
-[공홈](https://firebase.google.com/)
+  [공홈](https://firebase.google.com/)
 
 
 
@@ -57,7 +57,7 @@ npx create-react-app 프로젝트명
 
 ### 차트
 - [react-minimal-pie-chart](https://www.npmjs.com/package/react-minimal-pie-chart) : 파이차트
-  - (Wiki)[https://github.com/snowman95/map/wiki/react-minimal-pie-chart-:-%ED%8C%8C%EC%9D%B4-%ED%8C%8C%ED%8A%B8]
+  [Wiki](https://github.com/snowman95/map/wiki/react-minimal-pie-chart-:-%ED%8C%8C%EC%9D%B4-%ED%8C%8C%ED%8A%B8)
 
 ### 지도
 - [Naver Map API](https://www.npmjs.com/package/react-naver-maps) (유지보수 안되고 있음)
