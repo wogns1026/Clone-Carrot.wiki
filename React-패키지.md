@@ -1,11 +1,15 @@
-## 리액트 프로젝트 생성
+# 리액트 프로젝트 생성
 - npx는 신규 버전을 다운받고 설치 끝나면 지우는 방식
 - 사용하지 않는 오래된 버전의 모듈을 컴퓨터에 저장하지 않게 해줌
 - 프로젝트명 폴더는 사전에 만들어도되고 안만들어도 노상관
 ```javascript
 npx create-react-app 프로젝트명
 ```
-## View
+
+
+
+
+# View
 ### 스타일
 - [styled-components](https://www.npmjs.com/package/styled-components) : 컴포넌트형 스타일 구현
 - [styled-reset](https://www.npmjs.com/package/styled-reset) : 기본 스타일 리셋
@@ -21,7 +25,10 @@ npx create-react-app 프로젝트명
   - const {pathname} =useLocation()
 
 
-## 로직
+
+
+
+# 로직
 ### 상태관리, 서버 Request
 - [react-redux](https://www.npmjs.com/package/react-redux) : 상태관리
 - [react-persist](https://www.npmjs.com/package/redux-persist): 상태유지 (Redux + LocalStorage, SessionStorage)
@@ -40,7 +47,11 @@ npx create-react-app 프로젝트명
 - [firebase](https://www.npmjs.com/package/firebase) : 전화번호/Google 인증 구현
 [공홈](https://firebase.google.com/)
 
-## 유틸리티
+
+
+
+
+# 유틸리티
 ### 팝업 알림창
 - [react-toastify](https://fkhadra.github.io/react-toastify/introduction/) : 팝업 알림창
 
@@ -59,5 +70,5 @@ npx create-react-app 프로젝트명
 - [react-helmet](https://www.npmjs.com/package/react-helmet) : 웹사이트 상단 타이틀 수정
 
 
-## 배포
+# 배포
 - [gh-pages](https://www.npmjs.com/package/gh-pages) : 깃헙 페이지 배포
