@@ -107,7 +107,7 @@ const handleAddPost = async () => {
 ```
 
 ### 활용
-`다른 컴포넌트 간 Mutation Hook 결과 공유하기`
+`다른 컴포넌트 간 Mutation Hook 결과 공유하기` (좀더 확인이 필요한 부분임!!!)
 - 같은 fixedCacheKey를 사용하면 됨
 ```javascript
   const [updatePost, result] = useUpdatePostMutation({
