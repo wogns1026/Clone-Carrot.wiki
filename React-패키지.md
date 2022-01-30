@@ -33,7 +33,7 @@ npx create-react-app 프로젝트명
 - [react-redux](https://www.npmjs.com/package/react-redux) : 상태관리
 - [react-persist](https://www.npmjs.com/package/redux-persist): 상태유지 (Redux + LocalStorage, SessionStorage)
   [Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/redux-persist-:-%EC%83%88%EB%A1%9C-%EA%B3%A0%EC%B9%A8-%EC%8B%9C%EC%97%90%EB%8F%84-%EC%83%81%ED%83%9C-%EC%9C%A0%EC%A7%80)
-- redux-logger : 스토어 상태변화를 로그로 출력하는 미들웨어
+- [redux-logger](https://www.npmjs.com/package/redux-logger) : 스토어 상태변화를 로그로 출력하는 미들웨어
 - [@reduxjs/toolkit](https://www.npmjs.com/package/@reduxjs/toolkit) : 상태관리 확장툴
   [공홈](https://redux-toolkit.js.org/)
   [Wiki](https://github.com/wogns1026/Clone-Carrot/wiki/RTK-Query)
