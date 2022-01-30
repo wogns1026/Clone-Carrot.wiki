@@ -14,6 +14,45 @@ type UseMutationResult<T> = {
 }
 
 
+
+### 옵션
+```javascript
+type UseQueryOptions = {
+  pollingInterval?: number
+  refetchOnReconnect?: boolean
+  refetchOnFocus?: boolean
+  skip?: boolean
+  refetchOnMountOrArgChange?: boolean | number
+  selectFromResult?: (result: UseQueryStateDefaultResult) => any
+}
+```
+
+
+### 반환 값
+```javascript
+type UseMutationTrigger<T> = (arg: any) => Promise<{ data: T } | { error: BaseQueryError | SerializedError }>
+type UseMutationResult<T> = {
+  1.Base query state
+    originalArgs?: unknown // Arguments passed to the latest mutation call. Not available if using the `fixedCacheKey` option
+    data?: T // Returned result if present
+    error?: unknown // Error result if present
+    endpointName?: string // The name of the given endpoint for the mutation
+    fulfilledTimestamp?: number // Timestamp for when the mutation was completed
+
+  2.Derived request status booleans
+    error - 존재하는 경우 오류 결과.
+    isUninitialized - true인 경우 mutation가 아직 발생하지 않았음을 나타냅니다.
+    isLoading - true인 경우 mutation가 발생했으며 응답을 기다리고 있음을 나타냅니다.
+    isSuccess - true인 경우 마지막으로 실행된 mutation에 성공적인 요청의 데이터가 있음을 나타냅니다.
+    isError - true인 경우 마지막 mutation가 실행되어 오류 상태가 발생했음을 나타냅니다.
+
+  3.A method to manually unsubscribe from the mutation call and reset the result to the uninitialized state
+    reset - 후크를 원래 상태로 되돌리고 캐시에서 현재 결과를 제거
+}
+```
+
+
+
 ```
 ### 작성방법
 데이터 Request
@@ -65,40 +104,6 @@ const handleAddPost = async () => {
       isClosable: true,
     })
   }
-}
-```
-
-### 옵션
-```javascript
-type UseQueryOptions = {
-  pollingInterval?: number
-  refetchOnReconnect?: boolean
-  refetchOnFocus?: boolean
-  skip?: boolean
-  refetchOnMountOrArgChange?: boolean | number
-  selectFromResult?: (result: UseQueryStateDefaultResult) => any
-}
-```
-### 반환 값
-```javascript
-type UseMutationTrigger<T> = (arg: any) => Promise<{ data: T } | { error: BaseQueryError | SerializedError }>
-type UseMutationResult<T> = {
-  1.Base query state
-    originalArgs?: unknown // Arguments passed to the latest mutation call. Not available if using the `fixedCacheKey` option
-    data?: T // Returned result if present
-    error?: unknown // Error result if present
-    endpointName?: string // The name of the given endpoint for the mutation
-    fulfilledTimestamp?: number // Timestamp for when the mutation was completed
-
-  2.Derived request status booleans
-    error - 존재하는 경우 오류 결과.
-    isUninitialized - true인 경우 mutation가 아직 발생하지 않았음을 나타냅니다.
-    isLoading - true인 경우 mutation가 발생했으며 응답을 기다리고 있음을 나타냅니다.
-    isSuccess - true인 경우 마지막으로 실행된 mutation에 성공적인 요청의 데이터가 있음을 나타냅니다.
-    isError - true인 경우 마지막 mutation가 실행되어 오류 상태가 발생했음을 나타냅니다.
-
-  3.A method to manually unsubscribe from the mutation call and reset the result to the uninitialized state
-    reset - 후크를 원래 상태로 되돌리고 캐시에서 현재 결과를 제거
 }
 ```
 
