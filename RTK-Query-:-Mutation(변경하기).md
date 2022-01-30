@@ -53,7 +53,6 @@ type UseMutationResult<T> = {
 
 
 
-```
 ### 작성방법
 데이터 Request
 ```javascript
