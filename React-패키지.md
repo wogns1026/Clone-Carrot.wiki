@@ -61,7 +61,7 @@ npx create-react-app 프로젝트명
 
 ### 지도
 - [Naver Map API](https://www.npmjs.com/package/react-naver-maps) (유지보수 안되고 있음)
-  - (Wiki)[https://github.com/snowman95/map/wiki/%EB%84%A4%EC%9D%B4%EB%B2%84-%EC%A7%80%EB%8F%84-API]
+  [Wiki](https://github.com/snowman95/map/wiki/%EB%84%A4%EC%9D%B4%EB%B2%84-%EC%A7%80%EB%8F%84-API)
   - [Map](https://navermaps.github.io/maps.js.ncp/docs/naver.maps.Map.html#toc0__anchor)
   - [Marker](https://navermaps.github.io/maps.js.ncp/docs/naver.maps.Marker.html#Marker__anchor)
   - [Window](https://navermaps.github.io/maps.js.ncp/docs/naver.maps.InfoWindow.html#toc16__anchor)
