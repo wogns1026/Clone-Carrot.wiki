@@ -12,6 +12,7 @@ npx create-react-app 프로젝트명
 # View
 ### 스타일
 - [styled-components](https://www.npmjs.com/package/styled-components) : 컴포넌트형 스타일 구현
+  - ThemeProvider [blog](https://11001.tistory.com/184)
 - [styled-reset](https://www.npmjs.com/package/styled-reset) : 기본 스타일 리셋
 
 ### 애니메이션
