@@ -130,16 +130,9 @@ export const {
 ### 활용
 `useQueryState 로 캐시 데이터 존재 여부에 따른 로직 수행`
 ```javascript
-export const useAuthUser = () => {
- const state = userApi.endpoints.getUser.useQueryState(null);
- return state.data?.response;
+export const 컴포넌트명= () => {
+  const [data, isFetching, isError ] = useGetReviewByIdQuery();
 };
-```
-현재 상태에 따른 로직 수행을 할 수 있다.
-```javascript
-const user = useAuthUser();
- return !user ? ... : ...
-```
 
 `자동 Refetch`
 - providesTags를 붙이면 mutation이 되었을 때 자동 Refetch 되도록 할 수 있다.
