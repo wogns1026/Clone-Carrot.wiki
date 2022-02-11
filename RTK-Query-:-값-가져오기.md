@@ -133,6 +133,7 @@ export const {
 export const 컴포넌트명= () => {
   const [data, isFetching, isError ] = useGetReviewByIdQuery();
 };
+```
 
 `자동 Refetch`
 - providesTags를 붙이면 mutation이 되었을 때 자동 Refetch 되도록 할 수 있다.
