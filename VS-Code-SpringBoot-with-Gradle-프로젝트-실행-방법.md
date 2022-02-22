@@ -5,7 +5,8 @@ https://www.oracle.com/kr/java/technologies/javase/jdk11-archive-downloads.html
 - 설치 위치 : `C:\Program Files\Java\jdk-11.0.13`
 - 환경 변수 설정 : 시스템 환경 변수 편집 → 환경 변수
   - 시스템 변수 → 새로 만들기 → 변수 이름`JAVA_HOME`, 변수 값`C:\Program Files\Java\jdk-11.0.13`
-  - 시스템 변수 → path 선택 → 편집 → 새로 만들기 → `%JAVA_HOME\bin%` → 추가 후 맨 위로 이- 확인 방법 : `(CMD창) C:\Users\hun2y>javac -version`
+  - 시스템 변수 → path 선택 → 편집 → 새로 만들기 → `%JAVA_HOME\bin%` → 추가 후 맨 위로 이동
+- 확인 방법 : CMD창 `C:\Users\hun2y>javac -version`
 
 ## Extension 설치
 
