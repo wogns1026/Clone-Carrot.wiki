@@ -48,6 +48,7 @@
 <h1> 📌 HowTo </h1>
   <ul>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/VS-Code-SpringBoot-with-Gradle-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%8B%A4%ED%96%89-%EB%B0%A9%EB%B2%95">VS Code SpringBoot with Gradle</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/%EB%A1%9C%EC%BB%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%8C%8C%EC%9D%BC-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0">로컬 이미지 파일 로드</li>
   </ul>
 
 <h1> ⚠ Issue </h1>
