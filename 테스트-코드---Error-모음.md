@@ -33,9 +33,9 @@ error
 could not find react-redux context value; please ensure the component is wrapped in a <Provider>
 ```
 해결 방안
-- custom render 함수를 생성
+- custom render 파일을 별도로 작성
 ```
-// reduxRender.js
+// customRender.js
 import React from 'react'
 import { render as rtlRender } from '@testing-library/react'
 import { Provider } from 'react-redux'
@@ -66,6 +66,31 @@ export { render }
 + import { render } from '../reduxRender'
 ```
 
+## Helmet
+error
+```
+The above error occurred in the <HelmetDispatcher> component:
+```
+
+해결 방안
+```diff
+// customRender.js
+import { HelmetProvider } from 'react-helmet-async'
+
+function render(
+    ui,
+    { preloadedState, store = userReducer, ...renderOptions } = {}
+) {
+    function Wrapper({ children }) {
+        return (
+            <Provider store={store}>
++             <HelmetProvider>{children}</HelmetProvider>
+            </Provider>
+        )
+    }
+    return rtlRender(ui, { wrapper: Wrapper, ...renderOptions })
+}
+```
 
 
 
