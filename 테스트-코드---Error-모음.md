@@ -14,6 +14,7 @@ TypeError: Cannot read properties of undefined (reading 'pathname')
 ```
 해결 방안
 - Router를 MemoryRouter로 변경
+  - https://reactrouter.com/docs/en/v6/api#memoryrouter
   - MemoryRouter는 브라우저의 주소와 무관하다.(일체 건들이지 않음)
   - 브라우저가 아닌 환경에서 쓰기 좋다.
   - 테스트 환경, 임베디드 웹앱, 리액트 네이티브 등에서 사용한다.
