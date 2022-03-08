@@ -172,6 +172,8 @@ Error: Network Error
   at ChildProcessWorker.initialize (node_modules/jest-worker/build/workers/ChildProcessWorker.js:185:21)
 ```
 해결 방안
+- axios-mock-adapter 패키지 사용
+- https://github.com/ctimmerm/axios-mock-adapter
 ```javascript
 import MockAdapter from 'axios-mock-adapter'
 import axios from 'axios'
