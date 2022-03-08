@@ -3,9 +3,7 @@
 ## Render 하는 컴포넌트 내부에 useNavigate를 사용하는 경우
 code
 ```javascript
-render(
-  <SideBarLandingPage />
-)
+render( <SideBarLandingPage /> )
 ```
 error
 ```
