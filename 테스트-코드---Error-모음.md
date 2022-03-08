@@ -155,6 +155,9 @@ Error: Network Error
 ```
 
 
+
+
+
 ## 이벤트로 인해 dom에 조작을 가하는 경우
 
 잘못 된 코드
@@ -164,10 +167,12 @@ fireEvent.change("",...)
 ```
 
 ```javascript
-await waitFor() => {
+await waitFor(()=> {
    fireEvent.change("",...)
    fireEvent.change("",...)
-}
+   }
+)
+
 검증 시 변경사항 감지 가능
 ```
 
