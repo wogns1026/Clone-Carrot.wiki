@@ -140,24 +140,6 @@ intersectionMockInstance(element:Element): IntersectionObserver
 
 
 
-## 이유는 모르겠지만 network error 발생
-error
-```
-Node.js v17.6.0
-/Users/mac-rent/Documents/GitHub/vos-proto/node_modules/axios/lib/core/createError.js:16
-  var error = new Error(message);
-              ^
-Error: Network Error
-
-● Test suite failed to run
-  Jest worker encountered 4 child process exceptions, exceeding retry limit
-  at ChildProcessWorker.initialize (node_modules/jest-worker/build/workers/ChildProcessWorker.js:185:21)
-```
-
-
-
-
-
 ## 이벤트로 인해 dom에 조작을 가하는 경우
 
 잘못 된 코드
@@ -175,6 +157,36 @@ await waitFor(()=> {
 
 검증 시 변경사항 감지 가능
 ```
+
+## 컴포넌트 내부에서 axios를 사용하여 data fetch를 하는 경우
+error
+```
+Node.js v17.6.0
+/Users/mac-rent/Documents/GitHub/vos-proto/node_modules/axios/lib/core/createError.js:16
+  var error = new Error(message);
+              ^
+Error: Network Error
+
+● Test suite failed to run
+  Jest worker encountered 4 child process exceptions, exceeding retry limit
+  at ChildProcessWorker.initialize (node_modules/jest-worker/build/workers/ChildProcessWorker.js:185:21)
+```
+해결 방안
+```javascript
+import MockAdapter from 'axios-mock-adapter'
+import axios from 'axios'
+const mockAxios = new MockAdapter(axios, { delayResponse: 200 })
+
+이렇게 선언만 해줘도 network error가 해결 될 수도 있음
+아래와 같이 특정 url에 대한 응답 값을 작성해줄 수도 있음
+
+const data = {응답 값}
+mock.onGet('https://api.themoviedb.org/3/movie/now_playing').reply(200, {
+    data
+  });
+
+```
+
 
 
 
