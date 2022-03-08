@@ -190,6 +190,44 @@ mock.onGet('https://api.themoviedb.org/3/movie/now_playing').reply(200, {
 ```
 
 
+## 컴포넌트 내부에서 localStorage를 사용하는 경우
+아래와 같이 코드를 추가
+```
+const localStorageMock = (function () {
+        let store = { 
+          스토어 키 : 값,
+          searchHistory: '집' 
+        }
+        return {
+            getItem(key) {
+                return store[key] || null
+            },
+            setItem(key, value) {
+                store[key] = value.toString()
+            },
+            removeItem(key) {
+                delete store[key]
+            },
+            clear() {
+                store = {}
+            }
+        }
+    })()
+    Object.defineProperty(window, 'localStorage', {
+        value: localStorageMock
+    })
+
+```
+
+혹은 패키지를 설치하여 더 간단하게 작성도 가능
+- https://github.com/skidding/react-mock
+```javascript
+import { LocalStorageMock } from '@react-mock/localstorage'
+
+<LocalStorageMock items={{ searchHistory: '집' }}>
+  <컴포넌트/>
+</LocalStorageMock>              
+```
 
 
 
