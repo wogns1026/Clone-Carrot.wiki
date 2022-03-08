@@ -95,6 +95,70 @@ function render(
 
 
 
+## 컴포넌트 내부에 특정 요소를 IntersectionObserver 로 감시하여 교차 되었을때 트리거가 되는 형태의 케이스
+error
+```
+Error: Uncaught [ReferenceError: IntersectionObserver is not defined]
+```
+
+기존 code
+```
+import { InViewHookResponse, IntersectionOptions } from './index';
+export declare function useInView({ threshold, delay, trackVisibility, rootMargin, root, triggerOnce, skip, initialInView, }
+?: IntersectionOptions)
+: InViewHookResponse;
+
+const { ref: intersectionRef, inView } = useInView({initialInView: false})
+
+<div ref={intersectionRef}>
+교체 된 경우에만 특정 요소 나타남... -> 이 요소를 검증하려고 하는 것임
+```
+
+해결 방안
+- 교체된 것으로 인식하도록 만들어주기
+- 참고 자료 : https://morioh.com/p/0450b0ecb36b
+```javascript
+import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils'
+
+mockAllIsIntersecting(true)
+```
+
+```javascript
+mockAllIsIntersecting(isIntersecting:boolean)
+isIntersecting모든 현재 IntersectionObserver 인스턴스에서 설정합니다
+
+mockIsIntersecting(element:Element, isIntersecting:boolean)
+isIntersecting특정 요소의 IntersectionObserver에 대해 설정합니다
+
+intersectionMockInstance(element:Element): IntersectionObserver
+(모의) 인스턴스 intersectionMockInstance를 얻으려면 요소와 함께 메소드를 호출하십시오
+이를 사용하여 observeunobserve 및 IntersectionObserver를 감시할 수 있습니다 .
+```
+
+
+
+
+
+
+## 이유는 모르겠지만 network error 발생
+error
+```
+Node.js v17.6.0
+/Users/mac-rent/Documents/GitHub/vos-proto/node_modules/axios/lib/core/createError.js:16
+  var error = new Error(message);
+              ^
+Error: Network Error
+
+● Test suite failed to run
+  Jest worker encountered 4 child process exceptions, exceeding retry limit
+  at ChildProcessWorker.initialize (node_modules/jest-worker/build/workers/ChildProcessWorker.js:185:21)
+```
+
+
+
+
+
+
 ## 아래는 아직 확인해보지는 못한 내용
 
 
