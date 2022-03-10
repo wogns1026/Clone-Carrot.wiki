@@ -180,6 +180,7 @@ const mockAxios = new MockAdapter(axios, { delayResponse: 200 })
 이렇게 선언만 해줘도 network error가 해결 될 수도 있음
 아래와 같이 특정 url에 대한 응답 값을 작성해줄 수도 있음
 
+const mock = jest.fn()
 const data = {응답 값}
 mock.onGet('https://api.themoviedb.org/3/movie/now_playing').reply(200, {
     data
