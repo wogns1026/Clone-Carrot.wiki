@@ -33,8 +33,8 @@
 <ul>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/React-%ED%8C%A8%ED%82%A4%EC%A7%80">리액트 패키지</li>
     <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/Get-Post%EC%9A%94%EC%B2%AD-%EB%B0%A9%EB%B2%95---pageable-%EA%B0%9D%EC%B2%B4">Get Post요청 방법 pageable 객체</li>
+    <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C">테스트 코드</li>
     <ul>
-      <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C">테스트 코드</li>
       <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C---Error-%EB%AA%A8%EC%9D%8C">테스트 코드 Error 모음</li>
       <li><a href="https://github.com/wogns1026/Clone-Carrot/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C---%EC%98%88%EC%8B%9C">테스트 코드 예시</li>
     </ul>
